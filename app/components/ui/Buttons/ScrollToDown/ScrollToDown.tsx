@@ -1,8 +1,8 @@
-// @/app/components/ui/ScrollToDown.tsx
+// @/app/components/ui/Buttons/ScrollToDown/ScrollToDown.tsx
 "use client";
 
 import { useState, useEffect } from "react";
-import { ArrowDown } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import "./ScrollToDown.css";
 
 export default function ScrollToDown() {
@@ -47,7 +47,8 @@ export default function ScrollToDown() {
 
 	return (
 		<button type="button" onClick={scrollToNextSection} aria-label="النزول إلى القسم التالي" className={`scroll-to-down-btn ${isVisible ? "show" : ""}`}>
-			<ArrowDown className="w-6 h-6 scroll-icon" />
+			<span className="scroll-mouse-dot"></span>
+			<ChevronDown className="w-4 h-4 scroll-icon" />
 		</button>
 	);
 }

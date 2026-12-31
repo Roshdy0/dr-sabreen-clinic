@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import Navbar from "./components/layout/Navbar/Navbar";
 import Footer from "./components/layout/Footer/Footer";
@@ -31,6 +32,7 @@ export default function RootLayout({
 			<body className="font-sans bg-slate-50 text-slate-800 antialiased selection:bg-rose-100 selection:text-rose-700">
 				<Navbar />
 				<main className="min-h-screen">{children}</main>
+				<Analytics />
 				<Footer />
 			</body>
 		</html>

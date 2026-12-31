@@ -18,7 +18,7 @@ export default function Footer() {
 		{ name: "فيسبوك", className: "facebook", href: "https://facebook.com", icon: <Share2 className="w-4 h-4" /> },
 		{ name: "انستغرام", className: "instagram", href: "https://instagram.com", icon: <Camera className="w-4 h-4" /> },
 		{ name: "تيك توك", className: "tiktok", href: "https://tiktok.com", icon: <Video className="w-4 h-4" /> },
-		{ name: "واتساب", className: "whatsapp", href: "https://wa.me/201117651690", icon: <MessageCircle className="w-4 h-4" /> },
+		{ name: "واتساب", className: "whatsapp", href: "https://wa.me/01111808200", icon: <MessageCircle className="w-4 h-4" /> },
 	];
 
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -114,18 +114,18 @@ export default function Footer() {
 						<h4 className="footer-heading">العنوان والتواصل</h4>
 						<p className="footer-contact-text flex items-start gap-2">
 							<MapPin className="w-4 h-4 text-rose-600 shrink-0 mt-1" />
-							برج الأطباء، الدور الثالث، العيادة المركزية لنساء والتوليد.
+							مدينة 15 مايو - كمبودند وسط البلد - عماره C
 						</p>
 						<p className="footer-contact-text flex items-center gap-2">
 							<Phone className="w-4 h-4 text-rose-600 shrink-0" />
-							هاتف العيادة: +201117651690
+							هاتف العيادة: +01111808200
 						</p>
 						<p className="footer-contact-text flex items-center gap-2">
 							<MessageSquare className="w-4 h-4 text-emerald-600 shrink-0" />
-							واتساب مباشر: +201117651690
+							واتساب مباشر: +01111808200
 						</p>
 						<a
-							href="https://maps.google.com"
+							href="https://www.google.com/maps/dir/?api=1&destination=مدينة+15+مايو+كمبوند+وسط+البلد+عمارة+C"
 							target="_blank"
 							rel="noopener noreferrer"
 							className="footer-map-link flex items-center justify-center gap-2"

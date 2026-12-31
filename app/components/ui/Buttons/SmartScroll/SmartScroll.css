@@ -1,0 +1,154 @@
+/* @/app/components/ui/Buttons/SmartScroll/SmartScroll.css */
+.smart-scroll-btn {
+	/* تثبيت الزر فوق المحتوى */
+	position: fixed;
+	bottom: 2rem;
+	/* الوضع الابتدائي: في منتصف الشاشة تماماً */
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 99;
+	/* شكل الكبسولة العصرية ثابت في الأعلى والأسفل */
+	width: 2.35rem;
+	height: 3.6rem;
+	border-radius: 9999px;
+	/* خلفية زجاجية ناعمة (Glassmorphism) */
+	background-color: var(--card-bg);
+	backdrop-filter: blur(10px);
+	border: 2px solid var(--pregnancy-pink);
+	color: var(--pregnancy-pink);
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: 0.25rem;
+	cursor: pointer;
+	box-shadow: 0 8px 22px rgba(219, 39, 119, 0.18);
+	/* انتقال سلس عند التحرك من المنتصف لليمين */
+	transition: left 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+		transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+		background-color 0.35s ease,
+		color 0.35s ease,
+		box-shadow 0.35s ease;
+
+	/* النقطة المضيئة المتحركة داخل الكبسولة */
+	& .scroll-mouse-dot {
+		width: 4px;
+		height: 8px;
+		border-radius: 9999px;
+		background-color: var(--pregnancy-pink);
+		/* حركة النقطة لأسفل في الوضع الابتدائي */
+		animation: scrollDotMoveDown 1.6s infinite ease-in-out;
+		transition: background-color 0.3s ease;
+	}
+
+	/* أيقونة السهم النحيفة */
+	& .smart-scroll-icon {
+		width: 1.15rem;
+		height: 1.15rem;
+		/* نبض خفيف لأسفل في الوضع الابتدائي */
+		animation: arrowBounceDown 1.6s infinite ease-in-out;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+	}
+
+	/* الحالة الثانية: عند النزول لأسفل يتحرك لليمين مع الحفاظ على نفس شكل الكبسولة العصرية */
+	&.is-scrolled {
+		left: calc(100% - 4.75rem);
+		transform: translateX(0);
+		/* عكس ترتيب العناصر ليصبح السهم في الأعلى والنقطة في الأسفل */
+		flex-direction: column-reverse;
+		box-shadow: 0 10px 26px rgba(219, 39, 119, 0.28);
+
+		/* عكس حركة النقطة لتصعد لأعلى بدلاً من النزول */
+		& .scroll-mouse-dot {
+			animation: scrollDotMoveUp 1.6s infinite ease-in-out;
+		}
+
+		/* تدوير السهم 180 درجة ليشير للأعلى مع نبض خفيف لأعلى */
+		& .smart-scroll-icon {
+			transform: rotate(180deg);
+			animation: arrowBounceUp 1.6s infinite ease-in-out;
+		}
+	}
+
+	/* تأثير عند الوقوف بالماوس على الزر في أي وضع */
+	&:hover {
+		background-color: var(--pregnancy-pink);
+		color: #ffffff;
+		box-shadow: 0 14px 28px rgba(219, 39, 119, 0.42);
+
+		& .scroll-mouse-dot {
+			background-color: #ffffff;
+		}
+	}
+}
+
+/* أنيميشن حركة النقطة لأسفل */
+@keyframes scrollDotMoveDown {
+	0% {
+		transform: translateY(-3px);
+		opacity: 1;
+	}
+
+	70% {
+		transform: translateY(4px);
+		opacity: 0.3;
+	}
+
+	100% {
+		transform: translateY(-3px);
+		opacity: 0;
+	}
+}
+
+/* أنيميشن حركة النقطة لأعلى (عند الصعود) */
+@keyframes scrollDotMoveUp {
+	0% {
+		transform: translateY(3px);
+		opacity: 1;
+	}
+
+	70% {
+		transform: translateY(-4px);
+		opacity: 0.3;
+	}
+
+	100% {
+		transform: translateY(3px);
+		opacity: 0;
+	}
+}
+
+/* أنيميشن نبض السهم لأسفل */
+@keyframes arrowBounceDown {
+	0%, 100% {
+		transform: translateY(0);
+	}
+
+	50% {
+		transform: translateY(3px);
+	}
+}
+
+/* أنيميشن نبض السهم لأعلى (مع الحفاظ على دورانه 180 درجة) */
+@keyframes arrowBounceUp {
+	0%, 100% {
+		transform: rotate(180deg) translateY(0);
+	}
+
+	50% {
+		transform: rotate(180deg) translateY(3px);
+	}
+}
+
+/* ضبط المقاسات والمسافة على شاشات الهواتف الصغيرة */
+@media (max-width: 640px) {
+	.smart-scroll-btn {
+		bottom: 1.5rem;
+		width: 2.15rem;
+		height: 3.25rem;
+
+		&.is-scrolled {
+			left: calc(100% - 4.1rem);
+		}
+	}
+}
